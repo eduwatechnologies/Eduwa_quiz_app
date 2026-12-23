@@ -16,7 +16,7 @@ export default function QuizScreen() {
   const question = quiz?.questions[index];
   const selected = question ? answers[question.id] : undefined;
   const isLast = Boolean(quiz && index === quiz.questions.length - 1);
-  const letter = useMemo(() => ['A', 'B', 'C', 'D'], []);
+  const letter = useMemo(() => ['A', 'B', 'C', 'D', 'E'], []);
 
   if (!quiz || !question) {
     return <Screen><View style={styles.missing}><Feather name="alert-circle" size={34} color={colors.orange} /><Text style={[styles.missingTitle, { color: colors.foreground }]}>Quiz session not found</Text><PrimaryButton title="Back to practice" onPress={() => router.replace('/practice')} /></View></Screen>;
@@ -25,7 +25,7 @@ export default function QuizScreen() {
   // Options are stored as plain text on the server (e.g. ["6", "7", "8", "9"]),
   // but some legacy/demo banks prefix them ("A. 6"). Strip a leading label
   // only when one is actually present so the choice text is never truncated.
-  const optionText = (option: string) => option.replace(/^[A-Da-d][.)]\s*/, '');
+  const optionText = (option: string) => option.replace(/^[A-Ea-e][.)]\s*/, '');
 
   const choose = (optionLetter: string) => setAnswers((previous) => ({ ...previous, [question.id]: optionLetter }));
 

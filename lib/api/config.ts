@@ -1,7 +1,7 @@
 export const API_BASE_URL =
   process.env.EXPO_PUBLIC_API_BASE_URL ||
   (process.env.NODE_ENV === 'development'
-    ? 'http://10.51.186.90:4000/api'
+    ? 'http://10.51.62.90:4000/api'
     : 'https://api.eduwa.app/api');
 
 export const STORAGE_KEYS = {
